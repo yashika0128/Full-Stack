@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bat ball Stup Game</title>
+
+  <style>
+    *{
+      text-align: center;
+    }
+  </style>
+
+</head>
+
+<body>
+  <h1>Bat Ball Stump Game</h1>
+
+  <button id="Bat"
+    onclick="
+      let com_choice= computer_choice();
+      
+      decision('Bat',com_choice);
+    "
+  >
+    Bat
+  </button>
+
+  <button id="Ball" onclick="
+    com_choice= computer_choice();
+      
+      decision('Ball',com_choice);
+  ">
+    Ball
+  </button>
+
+  <button id="Stump" onclick="
+    com_choice= computer_choice();
+      
+      decision('Stump',com_choice);
+  ">
+    Stump
+  </button>
+
+  <script>
+    function computer_choice(){
+      let com_choice = Math.random()*3;
+      console.log(com_choice);
+      if(com_choice >0 && com_choice<=1){
+        com_choice = 'Bat';
+      }else if(com_choice >1 && com_choice<=2){
+        com_choice = 'Ball';
+      }else{
+        com_choice = 'Stump';
+      }
+      return com_choice;
+    }
+
+    function decision(userChoice, com_choice){
+      if((userChoice == 'Bat' && com_choice == 'Ball') || (userChoice == 'Ball' && com_choice == 'Stump') || (userChoice == 'Stump' && com_choice == 'Bat')){
+        alert(`Your choice is ${userChoice}. \nComputer's choice is ${com_choice}.\nCONGRATULATIONS!! YOU WON THE MATCH!!`);
+      }else if (userChoice == com_choice){
+        alert(`Your choice is ${userChoice}. \nComputer's choice is ${com_choice}.\nMATCH DRAW!!`);
+      }else{
+        alert(`Your choice is ${userChoice}. \nComputer's choice is ${com_choice}.\nYOU LOST THE GAMEE!!`)
+      }
+    }
+  </script>
+</body>
+
+</html>
