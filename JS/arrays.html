@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arrays</title>
+</head>
+<body>
+  <script>
+    let myArray = [1, 'KG Coding', null, true, {likes: '1 Million',comment: 'Hi'}];
+    console.log(myArray);
+    console.log(Array.isArray(myArray));
+    console.log(myArray.length);
+    myArray.push(60);
+    myArray.pop();
+    console.log(myArray);
+
+    myArray.unshift(80);
+    myArray.unshift(32);
+    console.log(myArray);
+    myArray.shift();
+    console.log(myArray);
+
+    myArray.splice(1,2);
+    console.log(myArray);
+
+    console.log(myArray.toString());
+
+    let my_arr = [1,9,6,0,-1];
+    console.log(my_arr);
+    my_arr.sort();
+    console.log(my_arr);
+
+    console.log(my_arr.valueOf());
+
+    let [math, eng] = my_arr;
+    console.log(math);
+    console.log(eng);
+  </script>
+</body>
+</html>
