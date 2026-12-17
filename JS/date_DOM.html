@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DATE and DOM</title>
+</head>
+<body>
+
+  <div class="my-div">This is the div</div>
+  <script>
+    // let my_date = new Date();
+    // console.log(my_date);
+    // console.log(my_date.getTime());
+    // console.log(my_date.getFullYear());
+    // console.log(my_date.getDay());
+    // console.log(my_date.getMinutes());
+    // console.log(my_date.getHours());
+    let button= document.createElement('button');
+    button.innerText = 'Click me';
+    document.querySelector('.my-div').appendChild(button);
+
+    document.querySelector('.my-div').removeChild(button);
+
+    let paragraph = document.createElement('p');
+    paragraph.innerText = 'hi';
+    document.querySelector('.my-div').appendChild(paragraph);
+
+    document.querySelector('.my-div').replaceChild(button, paragraph);
+  </script>
+</body>
+</html>
