@@ -4,29 +4,79 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DATE and DOM</title>
+  <style>
+    .js-odd{
+      background-color: aqua;
+    }
+    .js-even{
+      background-color: brown;
+    }
+  </style>
 </head>
 <body>
 
-  <div class="my-div">This is the div</div>
+  <!-- <div class="my-div">This is the div</div> -->
+
+  <!-- <h1 id="greeting"></h1> -->
+
+  <button id="count" onclick="button_pressed();">0</button>
+
   <script>
-    // let my_date = new Date();
+    let noOfTimesClicked = localStorage.getItem('noOfTimesClicked') || 0;
+    
+    function button_pressed(){
+      noOfTimesClicked++;
+      localStorage.setItem('noOfTimesClicked', noOfTimesClicked);
+      updateButton();
+    }
+    function updateButton(){
+      let button = document.querySelector('#count');
+
+      if(noOfTimesClicked %2 ==0){
+        button.classList.remove('js-odd');
+        button.classList.add('js-even');
+      }else{
+        button.classList.remove('js-even');
+        button.classList.add('js-odd');
+      }
+
+      button.innerHTML = noOfTimesClicked;
+    }
+    updateButton();
+    
+    //  let my_date = new Date();
     // console.log(my_date);
     // console.log(my_date.getTime());
     // console.log(my_date.getFullYear());
     // console.log(my_date.getDay());
     // console.log(my_date.getMinutes());
     // console.log(my_date.getHours());
-    let button= document.createElement('button');
-    button.innerText = 'Click me';
-    document.querySelector('.my-div').appendChild(button);
+    // let button= document.createElement('button');
+    // button.innerText = 'Click me';
+    // document.querySelector('.my-div').appendChild(button);
 
-    document.querySelector('.my-div').removeChild(button);
+    // document.querySelector('.my-div').removeChild(button);
 
-    let paragraph = document.createElement('p');
-    paragraph.innerText = 'hi';
-    document.querySelector('.my-div').appendChild(paragraph);
+    // let paragraph = document.createElement('p');
+    // paragraph.innerText = 'hi';
+    // document.querySelector('.my-div').appendChild(paragraph);
 
-    document.querySelector('.my-div').replaceChild(button, paragraph);
+    // document.querySelector('.my-div').replaceChild(button, paragraph);
+    // function doGreeting(name = 'Dear'){
+    //   let time= new Date();
+    //   let hour = time.getHours();
+    //   console.log(hour);
+    //   let greet = document.querySelector('#greeting');
+    //   if(hour>=4 && hour<12){
+    //     greet.innerText = `Good morning ${name}`;
+    //   }else if(hour>=12 && hour<=15){
+    //     greet.innerText= `Good afternoon ${name}`;
+    //   }else{
+    //     greet.innerText= `Good night ${name}`;
+    //   }
+    // }
+
+    // doGreeting();
   </script>
 </body>
 </html>
