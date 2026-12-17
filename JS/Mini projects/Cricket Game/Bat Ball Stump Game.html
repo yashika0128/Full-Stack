@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bat ball Stup Game</title>
+
+  <style>
+    *{
+      text-align: center;
+    }
+
+    .choice-button{
+      width:100px;
+      height: 100px;
+      border:none;
+      margin:5px 10px;
+      background-color: rgb(154, 197, 154);
+      border-radius:50px;
+
+      cursor: pointer;
+    }
+    .choice_image{
+      height: 80px;
+    }
+  </style>
+
+</head>
+
+<body>
+  <h1>Bat Ball Stump Game</h1>
+
+  <button class="choice-button" id="Bat"
+    onclick="
+      let com_choice= computer_choice();
+      
+      decision('Bat',com_choice);
+    "
+  >
+    <img src="./images/bat.png" alt="Bat image" class="choice_image">
+  </button>
+
+  <button class="choice-button" id="Ball" onclick="
+    com_choice= computer_choice();
+      
+      decision('Ball',com_choice);
+  ">
+        <img src="./images/ball.png" alt="Ball image" class="choice_image">
+
+  </button>
+
+  <button class="choice-button" id="Stump" onclick="
+    com_choice= computer_choice();
+
+      decision('Stump',com_choice);
+      
+  ">
+        <img src="./images/stump.png" alt="stump image" class="choice_image">
+
+  </button>
+  <br/><br/>
+
+  <h3 id="user_move"></h3>
+  <h3 id="computer_move"></h3>
+  <h3 id="result"></h3>
+  <h3 id="scores"></h3>
+
+  <button
+    onclick="localStorage.clear() , reset_score(), dis_user.innerText= `Your move:`;
+    dis_com.innerText= `Computer's move:`;
+    dis_result.innerText= ``;
+    score.display_score();"
+  >RESET</button>
+  <script>
+    let dis_user = document.querySelector('#user_move');
+
+    let dis_com = document.querySelector('#computer_move');
+
+    let dis_result= document.querySelector('#result');
+
+    dis_user.innerText= `Your move:`;
+    dis_com.innerText= `Computer's move:`;
+    dis_result.innerText= ``;
+    let dis_scores= document.querySelector('#scores');
+
+    
+
+    let scoreStr = localStorage.getItem('Score');
+    let score;
+    reset_score(scoreStr);
+
+    function reset_score(scoreStr){
+      score = scoreStr ? JSON.parse(scoreStr) : {
+        win: 0,
+        loss:0,
+        tie : 0,
+      };
+
+      score.display_score= function(){
+        dis_scores.innerText = `Scores- Won: ${score.win}, Lost: ${score.loss}, Tie: ${score.tie}`;
+      };
+    }
+    dis_scores.innerText = `Scores- Won: ${score.win}, Lost: ${score.loss}, Tie: ${score.tie}`;
+    
+    function computer_choice(){
+      let com_choice = Math.random()*3;
+      console.log(com_choice);
+      if(com_choice >0 && com_choice<=1){
+        com_choice = 'Bat';
+      }else if(com_choice >1 && com_choice<=2){
+        com_choice = 'Ball';
+      }else{
+        com_choice = 'Stump';
+      }
+      return com_choice;
+    }
+
+    function decision(userChoice, com_choice){
+      if((userChoice == 'Bat' && com_choice == 'Ball') || (userChoice == 'Ball' && com_choice == 'Stump') || (userChoice == 'Stump' && com_choice == 'Bat')){
+        score.win++;
+        localStorage.setItem('Score', JSON.stringify(score));
+        dis_user.innerText= `Your move: ${userChoice}`;
+        dis_com.innerText= `Computer's move: ${com_choice}`;
+        dis_result.innerText= `Congrants!! You won!!`;
+        score.display_score();
+        
+      }else if (userChoice == com_choice){
+        score.tie ++;
+        localStorage.setItem('Score', JSON.stringify(score));
+        dis_user.innerText= `Your move: ${userChoice}`;
+        dis_com.innerText= `Computer's move: ${com_choice}`;
+        dis_result.innerText= `Match DRAW!!`;
+        score.display_score();
+        
+      }else{
+        score.loss ++;
+        localStorage.setItem('Score', JSON.stringify(score));
+        dis_user.innerText= `Your move: ${userChoice}`;
+        dis_com.innerText= `Computer's move: ${com_choice}`;
+        dis_result.innerText= `OOPS!! You lost the match!!`;
+        score.display_score();
+      }
+    }
+  </script>
+</body>
+
+</html>
