@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TODO-LIST</title>
+  <style>
+    *{
+      font-family: Arial;
+    }
+    #main-heading{
+      text-align: center;
+    }
+
+    .grid-container{
+      display: grid;
+      grid-template-columns: 100px 150px 100px;
+      column-gap: 10px;
+      row-gap: 10px;
+      margin-top: 10px;
+    }
+
+    #todo-input{
+      font-size: 10px;
+      padding: 9px 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="main-heading">TODO App</h1>
+  <div class="grid-container">
+    <input id="todo-input" type="text" placeholder="Enter Todo here">
+    <button onclick="addTodo()">Add</button>
+
+    <input id="todo-date" type="date">
+  </div>
+  <div class="todo-container grid-container"></div>
+  
+
+  <script>
+    let todoList = [
+      {item: 'Buy milk', dueDate: '4/10/2026'},
+      {item: 'Copy buy', dueDate: '10/12/2026'}
+    ];
+    displayItems();
+    function addTodo(){
+      let inputElement = document.querySelector('#todo-input');
+      let inputDate = document.querySelector('#todo-date');
+      let todoItem = inputElement.value;
+      let todoDate = inputDate.value;
+      todoList.push({item: todoItem, dueDate:todoDate});
+      inputElement.value= '';
+      inputDate.value= '';
+      displayItems();
+    }
+    
+    function displayItems(){
+      let containerElement = document.querySelector('.todo-container');
+      
+      let newHtml = '';
+      
+      for(let i=0; i<todoList.length; i++){
+        let item = todoList[i].item;
+        let dueDate = todoList[i].dueDate;
+        newHtml += `
+          
+            <span>${item}</span>
+            <span>${dueDate}</span>
+            <button onclick="todoList.splice(${i}, 1); displayItems();">Delete</button>
+          
+        `;
+      }
+      containerElement.innerHTML = newHtml;
+    }
+  </script>
+</body>
+</html>
